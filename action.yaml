@@ -199,7 +199,7 @@ runs:
     # Step 2: SSH Server Setup
     - name: 🚀 Configure SSH Server
       id: ssh-server
-      uses: lexbritvin/ssh-server-action@v1
+      uses: lexbritvin/ssh-server-action@v2
       with:
         user: ${{ inputs.ssh-server-user }}
         port: ${{ inputs.ssh-server-port }}
@@ -209,7 +209,7 @@ runs:
     # Step 3: Bore Tunneling Setup (Conditional)
     - name: 🕳️ Setup Bore Tunnel
       id: bore
-      uses: lexbritvin/bore-action@v1
+      uses: lexbritvin/bore-action@v2
       if: ${{ inputs.use-bore == 'true' }}
       with:
         port: ${{ steps.ssh-server.outputs.port }}
@@ -292,7 +292,7 @@ runs:
     # Step 5: Jump Host Tunneling (Conditional)
     - name: 🌉 Setup Jump Host Tunnel
       id: tun
-      uses: lexbritvin/ssh-action@v1
+      uses: lexbritvin/ssh-action@v2
       if: ${{ !!steps.ssh-conf.outputs.ssh-jump-host && inputs.use-bore != 'true' }}
       with:
         host: ${{ steps.ssh-conf.outputs.ssh-jump-host }}
@@ -479,7 +479,7 @@ runs:
 
     # Step 8: Session Wait Process
     - name: 🔄 Wait for Session Completion
-      uses: lexbritvin/wait-action@v1
+      uses: lexbritvin/wait-action@v2
       if: ${{ inputs.wait-file != '' }}
       with:
         condition-type: 'file'
